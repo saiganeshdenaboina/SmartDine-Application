@@ -1,0 +1,319 @@
+/* Order Status Page Styling */
+.order-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Status Card */
+.status-card {
+  background-color: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  box-shadow: var(--shadow-lg);
+  max-width: 600px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  border-top: 4px solid var(--primary-color);
+}
+
+/* Status Icon */
+.status-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  background-color: var(--light);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  transition: all var(--transition-normal);
+}
+
+.status-icon.confirmed {
+  background-color: rgba(99, 102, 241, 0.1);
+  color: var(--primary-color);
+}
+
+.status-icon.preparing {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: var(--warning-color);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.status-icon.ready {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--success-color);
+  animation: bounce 0.5s ease;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Status Title and Message */
+.status-card h2 {
+  text-align: center;
+  font-size: var(--font-size-2xl);
+  margin: 0;
+  color: var(--dark);
+}
+
+.status-message {
+  text-align: center;
+  color: var(--gray-medium);
+  font-size: var(--font-size-lg);
+  margin: 0;
+}
+
+/* Order ID Section */
+.order-id-section {
+  text-align: center;
+  padding: var(--spacing-lg);
+  background-color: var(--light);
+  border-radius: var(--radius-lg);
+}
+
+.order-id-section label {
+  display: block;
+  color: var(--gray-medium);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+}
+
+.order-id {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--primary-color);
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2px;
+}
+
+/* Progress Section */
+.progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.progress-section h3 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  color: var(--dark);
+}
+
+.progress-bar {
+  height: 8px;
+  background-color: var(--gray-light);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  transition: width var(--transition-slow);
+  border-radius: var(--radius-full);
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.progress-label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--gray-medium);
+  transition: color var(--transition-normal);
+}
+
+.progress-label.active {
+  color: var(--primary-color);
+}
+
+/* Time Section */
+.time-section {
+  text-align: center;
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--primary-color);
+}
+
+.time-section h3 {
+  margin: 0 0 var(--spacing-md);
+  font-size: var(--font-size-lg);
+  color: var(--dark);
+}
+
+.time-display {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+/* Order Summary Section */
+.order-summary-section {
+  border-top: 2px solid var(--gray-light);
+  padding-top: var(--spacing-lg);
+}
+
+.order-summary-section h3 {
+  margin: 0 0 var(--spacing-lg);
+  font-size: var(--font-size-lg);
+  color: var(--dark);
+}
+
+.summary-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  background-color: var(--light);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+}
+
+.summary-item span:first-child {
+  color: var(--dark);
+  font-weight: 500;
+}
+
+.summary-item span:last-child {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-lg);
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+/* Status Actions */
+.status-actions {
+  display: flex;
+  gap: var(--spacing-lg);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.status-actions .primary-button,
+.status-actions .secondary-button {
+  min-width: 200px;
+}
+
+/* Status Info Footer */
+.status-info-footer {
+  text-align: center;
+  color: var(--gray-medium);
+  font-size: var(--font-size-md);
+}
+
+.status-info-footer p {
+  margin: var(--spacing-sm) 0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .status-card {
+    padding: var(--spacing-xl);
+  }
+
+  .status-card h2 {
+    font-size: var(--font-size-xl);
+  }
+
+  .status-icon {
+    width: 70px;
+    height: 70px;
+    font-size: 1.8rem;
+  }
+
+  .status-actions {
+    flex-direction: column;
+  }
+
+  .status-actions .primary-button,
+  .status-actions .secondary-button {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .summary-item {
+    padding: var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .order-status {
+    gap: var(--spacing-lg);
+  }
+
+  .status-card {
+    padding: var(--spacing-lg);
+    gap: var(--spacing-lg);
+  }
+
+  .status-card h2 {
+    font-size: var(--font-size-lg);
+  }
+
+  .status-message {
+    font-size: var(--font-size-md);
+  }
+
+  .order-id {
+    font-size: var(--font-size-lg);
+  }
+
+  .time-display {
+    font-size: var(--font-size-xl);
+  }
+
+  .status-info-footer {
+    font-size: var(--font-size-sm);
+  }
+
+  .progress-labels {
+    gap: var(--spacing-xs);
+  }
+
+  .progress-label {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,22 @@
+# Environment
+.env
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+
+# Java / Maven
+target/
+backend/target/
+
+# Node / Frontend
+node_modules/
+dist/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.iml
+.factorypath
